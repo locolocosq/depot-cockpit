@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entwurf B – Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060914;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);--text:#EEF1FF;--mut:#8D94B5;--teal:#4FE3C1;--vio:#8B7CFF;--pink:#FF7AB6;--up:#4FE3C1;--down:#FF6B8B;--warn:#FFC266}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 15% 10%,#3b2a8a66,transparent 70%),radial-gradient(35% 30% at 85% 5%,#0f6b6a55,transparent 70%),radial-gradient(45% 40% at 70% 90%,#5a1d5a44,transparent 70%);filter:blur(20px)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 28px 60px}
+header{display:flex;align-items:center;gap:22px;margin-bottom:34px;flex-wrap:wrap}
+.logo{font:600 18px Sora;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--teal),var(--vio),var(--pink),var(--teal));box-shadow:0 0 22px #8b7cff66}
+.nav{display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);padding:4px;border-radius:99px;backdrop-filter:blur(14px)}
+.nav a{padding:8px 16px;border-radius:99px;color:var(--mut);text-decoration:none;font-weight:500}
+.nav a.on{background:var(--glass2);color:var(--text)}
+.hdr-r{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid var(--line);background:var(--glass);color:var(--text);padding:10px 18px;border-radius:99px;font:600 13px Manrope;cursor:pointer;backdrop-filter:blur(14px)}
+.btn.pri{background:linear-gradient(120deg,var(--teal),var(--vio));color:#07101a;border:0}
+.hero{text-align:center;margin:10px 0 30px}
+.hero small{color:var(--mut);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:600}
+.hero .big{font:300 72px/1.05 Sora;letter-spacing:-2px;margin:10px 0;background:linear-gradient(180deg,#fff,#b9c0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-weight:500}
+.up{color:var(--up)}.down{color:var(--down)}
+.g{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 20px 60px -30px #000}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.g{min-width:0}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c12{grid-column:span 12}.c4{grid-column:span 4}.c8{grid-column:span 8}
+h3{font:500 15px Sora;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+h3 small{font:500 12px Manrope;color:var(--mut)}
+.seg{display:flex;gap:2px;background:rgba(0,0,0,.25);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:5px 12px;border-radius:99px;font:600 12px Manrope;cursor:pointer}
+.seg button.on{background:linear-gradient(120deg,#4fe3c133,#8b7cff44);color:var(--text)}
+svg.chart{width:100%;height:300px;display:block}
+.chart-wrap{margin:0 -22px -22px;border-radius:0 0 24px 24px;overflow:hidden}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.tile{padding:16px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.18;filter:blur(18px)}
+.tile .t{display:flex;align-items:center;gap:8px;color:var(--mut);font-weight:500}
+.tile .t i{width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:700 9px Manrope;color:#0a0a14;font-style:normal}
+.tile b{font:400 24px Sora;display:block;margin:8px 0 2px}
+svg.spark{width:100%;height:36px;display:block;margin-top:6px}
+.donut{position:relative;width:220px;height:220px;margin:0 auto}
+.donut svg{width:100%;height:100%}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font:400 24px Sora}
+.donut .mid small{color:var(--mut)}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:18px}
+.leg div{display:flex;align-items:center;gap:8px;font-size:13px}
+.leg i{width:8px;height:8px;border-radius:50%}
+.leg span{margin-left:auto;color:var(--mut)}
+.list .row{display:grid;grid-template-columns:1.3fr 1fr .9fr .9fr auto;gap:12px;align-items:center;padding:12px 6px;border-top:1px solid var(--line)}
+.list .row.h{border:0;color:var(--mut);font-size:12px;padding-top:0}
+.list .row.dup{background:linear-gradient(90deg,#ffc26614,transparent);border-radius:12px}
+.r{text-align:right}
+.pill{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#4fe3c11a;color:var(--teal)}.pill.neu{background:#8b7cff22;color:#b7adff}.pill.dup{background:#ffc26622;color:var(--warn)}
+.yrs{display:flex;gap:12px;align-items:stretch;height:200px}
+.yr{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.yr .track{flex:1;width:100%;max-width:46px;border-radius:14px;background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+.yr .fill{position:absolute;left:0;right:0;border-radius:14px}
+.yr em{font-style:normal;color:var(--text);font-weight:600}
+.zak{background:linear-gradient(140deg,#4fe3c11c,#8b7cff1f 60%,#ff7ab614);border-color:#ffffff22}
+.zak .sum{font:300 46px Sora;margin:6px 0}
+.ring{display:flex;gap:18px;align-items:center;margin:14px 0}
+.meter{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--vio));border-radius:99px}
+.zl{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:13px}
+.zl span{color:var(--mut)}
+.al{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:8px}
+.al .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:700}
+.al small{display:block;color:var(--mut)}
+.note{color:var(--mut);font-size:12px;margin-top:26px;text-align:center}
+@media (max-width:1050px){.c7,.c5,.c4,.c8{grid-column:span 12}.tiles{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
+@media (max-width:640px){.wrap{padding:16px 16px 40px}.hero .big{font-size:46px}.list .row{grid-template-columns:1.2fr 1fr auto}.list .row>:nth-child(3),.list .row>:nth-child(4){display:none}.tiles{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><i></i>Depot-Cockpit</div>
+  <nav class="nav"><a class="on" href="#">Übersicht</a><a href="#">Kurse</a><a href="#">Buchungen</a><a href="#">Zakat</a><a href="#">Vermögen</a><a href="#">Import</a></nav>
+  <div class="hdr-r"><button class="btn">Beleg hochladen</button><button class="btn pri">+ Buchung</button></div>
+</header>
+
+<section class="hero">
+  <small>Dein Vermögen · live</small>
+  <div class="big" id="total"></div>
+  <div class="chips"><span class="chip down">−1.128 € heute</span><span class="chip up">+34,2 % in 1 Jahr</span><span class="chip">Einstand 61.940 €</span><span class="chip up">+21.830 € unrealisiert</span></div>
+</section>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="grid">
+  <section class="g c8" style="padding-bottom:0">
+    <h3>Verlauf <div class="seg" id="tabs"></div></h3>
+    <div class="chart-wrap"><svg class="chart" id="main"></svg></div>
+  </section>
+  <section class="g c4">
+    <h3>Verteilung <small>nach Wert</small></h3>
+    <div class="donut"><svg id="donut"></svg><div class="mid"><small>8 Werte</small><b id="tot2"></b></div></div>
+    <div class="leg" id="legend"></div>
+  </section>
+
+  <section class="g c7">
+    <h3>Buchungen <span class="pill dup">⚠ 1 mögliche Doppelung</span></h3>
+    <div class="list" id="tx"></div>
+  </section>
+  <section class="g c5 zak">
+    <h3>Zakat <small>Live-Kurse · Stichtag 18.02.2027</small></h3>
+    <small style="color:var(--mut)">Fällig bei heutigen Kursen</small>
+    <div class="sum">2.094,25 €</div>
+    <div class="ring"><small style="color:var(--mut)">Nisab</small><div class="meter"><i style="width:100%"></i></div><small>8,0 × erreicht</small></div>
+    <div class="zl">
+      <span>Nisab · 85 g Gold à 123,40 €</span><b>10.489 €</b>
+      <span>Edelmetalle</span><b>17.980 €</b>
+      <span>Krypto</span><b>52.330 €</b>
+      <span>Aktien</span><b>5.460 €</b>
+      <span>Konten (Kapital ohne Zinsen)</span><b>8.000 €</b>
+      <span>Selbst genutzte Immobilie</span><b style="color:var(--mut)">zakatfrei</b>
+    </div>
+  </section>
+
+  <section class="g c7">
+    <h3>Plus / Minus je Jahr <small>realisiert + unrealisiert</small></h3>
+    <div class="yrs" id="bars"></div>
+  </section>
+  <section class="g c5">
+    <h3>Meldungen <small>4 neu</small></h3>
+    <div id="alerts"></div>
+  </section>
+</div>
+<p class="note">Entwurf B „Aurora“ · alle Zahlen sind Beispieldaten</p>
+</div>
+<script>
+const PAL=['#FFB547','#F2D27A','#8B7CFF','#5B6B9A','#FF7AB6','#4FE3C1','#C9D1E8','#7FD0FF'];
+const UP='#4FE3C1',DOWN='#FF6B8B',ACC='#8B7CFF';
+</script>
+<script>
+/* ---- gemeinsame Beispieldaten & Zeichenhilfen ---- */
+const eur=(v,d=0)=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function serie(n,start,end,seed,vol){const r=rnd(seed);const a=[0];for(let i=1;i<n;i++)a.push(a[i-1]+(r()-.5)*vol);const L=a[n-1];return a.map((v,i)=>start+(end-start)*i/(n-1)+(v-L*i/(n-1))*start)}
+const POS=[
+{n:'Bitcoin',s:'BTC',m:'0,42 BTC',w:38150,d:-1.9,y:48.2,ort:'Bitvavo · Bison'},
+{n:'Gold',s:'XAU',m:'120 g',w:14820,d:0.8,y:31.5,ort:'physisch'},
+{n:'Ethereum',s:'ETH',m:'3,1 ETH',w:9870,d:-2.4,y:12.1,ort:'Binance'},
+{n:'Tagesgeld',s:'EUR',m:'Konto',w:8000,d:0,y:0,ort:'Bank'},
+{n:'MicroStrategy',s:'MSTR',m:'15 Stk.',w:5460,d:4.2,y:-8.4,ort:'Aktiendepot'},
+{n:'Solana',s:'SOL',m:'25 SOL',w:4310,d:3.1,y:22.7,ort:'Binance'},
+{n:'Silber',s:'XAG',m:'2.000 g',w:2140,d:1.2,y:18.9,ort:'physisch'},
+{n:'Platin',s:'XPT',m:'31,1 g',w:1020,d:0.3,y:6.2,ort:'physisch'}];
+const TOTAL=POS.reduce((s,p)=>s+p.w,0);
+const TX=[
+['04.12.2026 14:32','Bison','Bitcoin','+0,015 BTC','1.362 €','neu'],
+['04.12.2026 14:33','Bison','Bitcoin','+0,015 BTC','1.362 €','dup'],
+['28.11.2026 09:10','Rechnung (Händler)','Gold','+31,1 g','3.840 €','ok'],
+['21.11.2026 18:05','Binance','Solana','+5 SOL','905 €','ok'],
+['15.11.2026 11:47','Bitvavo','Ethereum','−0,4 ETH','1.290 €','ok'],
+['02.11.2026 08:00','Aktiendepot','MicroStrategy','+5 Stk.','1.790 €','ok']];
+const YEARS=[[2022,-6400],[2023,9800],[2024,21300],[2025,7900],[2026,14650]];
+const ALERTS=[['warn','Mögliche Doppelung','2 Bitcoin-Käufe bei Bison am 04.12. mit gleicher Menge – 1 Minute Abstand'],
+['down','Ethereum −6,2 % in 24 h','Dein Bestand: −640 €'],
+['acc','Haltefrist endet','0,1 BTC (Kauf 12.12.2025) ist ab 13.12. steuerfrei'],
+['acc','Zakat-Stichtag in 75 Tagen','Geschätzt 2.094 € bei heutigen Kursen']];
+const RANGES={'1T':[96,84898,.0025,3],'1W':[168,81200,.004,5],'1M':[30,78000,.012,7],'1J':[365,62400,.012,11],'3J':[156,31000,.03,13],'Max':[200,18000,.035,17]};
+function line(svg,data,color,{w=800,h=260,area=true,sw=2}={}){const mn=Math.min(...data),mx=Math.max(...data),p=6;const x=i=>i*w/(data.length-1),y=v=>p+(h-2*p)*(1-(v-mn)/((mx-mn)||1));const d=data.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');const id='g'+Math.random().toString(36).slice(2);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','none');svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${area?`<path d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/>`:''}<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`}
+function donut(svg,parts,{r=78,sw=20,gap=.018}={}){const tot=parts.reduce((s,p)=>s+p.v,0);let a=-Math.PI/2;svg.setAttribute('viewBox','0 0 200 200');svg.innerHTML=parts.map(p=>{const f=p.v/tot*Math.PI*2,a0=a+gap/2,a1=a+f-gap/2;a+=f;const P=t=>(100+r*Math.cos(t)).toFixed(2)+' '+(100+r*Math.sin(t)).toFixed(2);return`<path d="M${P(a0)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${P(a1)}" stroke="${p.c}" stroke-width="${sw}" fill="none"/>`}).join('')}
+function tabs(el,cb,start='1J'){el.innerHTML=Object.keys(RANGES).map(k=>`<button data-k="${k}" class="${k==start?'on':''}">${k}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));cb(b.dataset.k)};cb(start)}
+function rangeData(k){const[n,s,v,seed]=RANGES[k];return serie(n,s,TOTAL,seed,v)}
+</script>
+<script>
+const T=document.getElementById('total');T.textContent=eur(TOTAL);
+document.getElementById('tot2').textContent=eur(TOTAL);
+const live={BTC:'90.830 €',XAU:'123,40 €/g',ETH:'3.184 €',SOL:'172,40 €'};
+document.getElementById('tiles').innerHTML=POS.filter(p=>live[p.s]).map(p=>{const i=POS.indexOf(p);return`<div class="tile" style="--c:${PAL[i]}"><div class="t"><i>${p.s[0]}</i>${p.n}<span style="margin-left:auto" class="${p.d>0?'up':'down'}">${pct(p.d)}</span></div><b>${live[p.s]}</b><small style="color:var(--mut)">Bestand ${p.m} · ${eur(p.w)}</small><svg class="spark" id="sp${i}"></svg></div>`}).join('');
+POS.forEach((p,i)=>{const el=document.getElementById('sp'+i);if(el)line(el,serie(48,p.w*(1-p.d/80),p.w,31+i*5,.03),PAL[i],{w:200,h:36,sw:1.8})});
+tabs(document.getElementById('tabs'),k=>{const d=rangeData(k);line(document.getElementById('main'),d,d.at(-1)>=d[0]?UP:DOWN,{h:300,sw:2.4})});
+donut(document.getElementById('donut'),POS.map((p,i)=>({v:p.w,c:PAL[i]})),{r:82,sw:14,gap:.05});
+document.getElementById('legend').innerHTML=POS.map((p,i)=>`<div><i style="background:${PAL[i]}"></i>${p.n}<span>${Math.round(p.w/TOTAL*100)} %</span></div>`).join('');
+const st={ok:'<span class="pill ok">erfasst</span>',neu:'<span class="pill neu">neu</span>',dup:'<span class="pill dup">Doppelung?</span>'};
+document.getElementById('tx').innerHTML='<div class="row h"><span>Wert · Ort</span><span>Zeit</span><span class="r">Menge</span><span class="r">Betrag</span><span></span></div>'+TX.map(t=>`<div class="row ${t[5]=='dup'?'dup':''}"><span><b style="font-weight:600">${t[2]}</b><br><small style="color:var(--mut)">${t[1]}</small></span><span style="color:var(--mut)">${t[0].replace(' ','<br>')}</span><span class="r">${t[3]}</span><span class="r">${t[4]}</span>${st[t[5]]}</div>`).join('');
+const mx=Math.max(...YEARS.map(y=>Math.abs(y[1])));
+document.getElementById('bars').innerHTML=YEARS.map(([j,v])=>`<div class="yr"><em class="${v<0?'down':'up'}">${v>0?'+':'−'}${eur(Math.abs(v))}</em><div class="track"><div class="fill" style="${v>0?`bottom:50%;height:${v/mx*50}%;background:linear-gradient(0deg,#4fe3c155,var(--teal))`:`top:50%;height:${-v/mx*50}%;background:linear-gradient(180deg,#ff6b8b55,var(--down))`}"></div></div>${j}</div>`).join('');
+const ac={warn:['var(--warn)','!'],down:['var(--down)','↓'],acc:['var(--vio)','◆']};
+document.getElementById('alerts').innerHTML=ALERTS.map(([k,t,s])=>`<div class="al"><div class="dot" style="background:${ac[k][0]}22;color:${ac[k][0]}">${ac[k][1]}</div><div>${t}<small>${s}</small></div></div>`).join('');
+</script>
+</body>
+</html>

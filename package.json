@@ -1,0 +1,14 @@
+{
+  "name": "depot-cockpit",
+  "version": "1.1.0",
+  "description": "Vermögens-Cockpit: Krypto, Edelmetalle, Aktien, Konten, Immobilien, Zakat und Haushalt – mit MCP-Import und Doppelungsschutz.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/main.js",
+    "mcp": "node mcp/server.js",
+    "test": "node --test tests/kern.test.js",
+    "pages": "node tools/pages.js"
+  }
+}

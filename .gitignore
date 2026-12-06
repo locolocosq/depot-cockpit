@@ -1,0 +1,5 @@
+daten/
+.devdata/
+node_modules/
+Versionen/
+*.log

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entwurf C – Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0F14;--p:#12161D;--p2:#171C25;--line:#212833;--text:#E6EAF0;--mut:#7B8594;--acc:#3D9BFF;--up:#2FD07A;--down:#F0525F;--warn:#F5B13D;--gold:#E7C46B}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:13px/1.45 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono,.num{font-family:"IBM Plex Mono",monospace;font-feature-settings:"tnum"}
+.tape{display:flex;gap:28px;padding:8px 16px;border-bottom:1px solid var(--line);background:#0A0D11;overflow:hidden;white-space:nowrap;font-size:12px}
+.tape .in{display:flex;gap:28px;animation:run 40s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.tape b{font-weight:500;margin:0 6px}
+header{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;background:var(--acc);border-radius:2px;box-shadow:0 0 12px var(--acc)}
+header nav{display:flex;gap:2px}
+header nav a{padding:6px 12px;color:var(--mut);text-decoration:none;border-radius:6px}
+header nav a.on{color:var(--text);background:var(--p2)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 #2fd07a88;animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 8px #2fd07a00}}
+.btn{background:var(--acc);color:#04121f;border:0;border-radius:6px;padding:7px 12px;font:600 12px "IBM Plex Sans";cursor:pointer}
+.btn.ghost{background:var(--p2);color:var(--text);border:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:270px 1fr 330px;gap:1px;background:var(--line);min-height:calc(100vh - 92px)}
+.col{background:var(--bg);display:flex;flex-direction:column;gap:1px;min-width:0}
+.pan{background:var(--p);padding:14px}
+.pan h4{font:600 11px "IBM Plex Sans";color:var(--mut);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.wl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 8px;border-radius:6px;cursor:pointer;border-left:2px solid transparent}
+.wl:hover{background:var(--p2)}
+.wl.on{background:var(--p2);border-left-color:var(--acc)}
+.wl small{color:var(--mut)}
+.wl .num{text-align:right}
+.up{color:var(--up)}.down{color:var(--down)}
+.sel-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sel-head h2{font:600 22px "IBM Plex Sans"}
+.sel-head .px{font:500 28px "IBM Plex Mono"}
+.tf{display:flex;gap:2px;margin-left:auto}
+.tf button{background:none;border:1px solid transparent;color:var(--mut);padding:4px 9px;border-radius:5px;font:500 12px "IBM Plex Mono";cursor:pointer}
+.tf button.on{border-color:var(--line);background:var(--p2);color:var(--text)}
+.chartbox{position:relative;margin-top:12px}
+svg.chart{width:100%;height:300px;display:block}
+.gridlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 59px,#ffffff08 59px 60px);pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);margin-top:14px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stats div{background:var(--p);padding:9px 10px}
+.stats small{display:block;color:var(--mut);font-size:11px}
+table{width:100%;border-collapse:collapse}
+th{font:600 10.5px "IBM Plex Sans";color:var(--mut);text-transform:uppercase;letter-spacing:.1em;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #1a2029;white-space:nowrap}
+.r{text-align:right}
+tr.dup td{background:#f5b13d12}
+tr.dup td:first-child{box-shadow:inset 2px 0 0 var(--warn)}
+.tag{font:600 10px "IBM Plex Mono";padding:2px 6px;border-radius:4px}
+.tag.ok{background:#2fd07a1a;color:var(--up)}.tag.neu{background:#3d9bff22;color:var(--acc)}.tag.dup{background:#f5b13d22;color:var(--warn)}
+.tot{font:500 30px "IBM Plex Mono";margin:2px 0}
+.donutrow{display:flex;gap:12px;align-items:center}
+.donutrow svg{width:120px;height:120px;flex:none}
+.alloc{flex:1;display:grid;gap:5px;font-size:12px}
+.alloc div{display:grid;grid-template-columns:8px 1fr auto;gap:8px;align-items:center}
+.alloc i{width:8px;height:8px;border-radius:2px}
+.hb{display:grid;gap:7px}
+.hb div{display:grid;grid-template-columns:40px 1fr 70px;gap:8px;align-items:center;font-size:12px}
+.hb .t{height:14px;background:var(--p2);position:relative;border-radius:3px}
+.hb .t:before{content:"";position:absolute;left:30%;top:-2px;bottom:-2px;border-left:1px solid var(--mut)}
+.hb .t i{position:absolute;top:0;bottom:0;border-radius:2px}
+.zk div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.zk .big{font:500 26px "IBM Plex Mono";color:var(--gold);border:0;padding-top:10px}
+.al{padding:8px 0 8px 10px;border-left:2px solid var(--c);margin-bottom:8px;background:linear-gradient(90deg,var(--p2),transparent)}
+.al small{display:block;color:var(--mut)}
+.note{color:var(--mut);font-size:11px;text-align:center;padding:14px}
+.scroll{overflow-x:auto}
+@media (max-width:1200px){.layout{grid-template-columns:240px 1fr}.layout>.col:last-child{grid-column:span 2;display:grid;grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.layout>.col:last-child{grid-column:auto;grid-template-columns:1fr}header nav{display:none}.stats{grid-template-columns:repeat(3,1fr)}.wlist{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="tape"><div class="in mono" id="tape"></div></div>
+<header>
+  <div class="logo"><i></i>DEPOT·COCKPIT</div>
+  <nav><a class="on" href="#">Übersicht</a><a href="#">Kurse</a><a href="#">Buchungen</a><a href="#">Zakat</a><a href="#">Vermögen</a><a href="#">Import</a><a href="#">Meldungen</a></nav>
+  <div class="live"><i></i>Live · aktualisiert 14:52:07</div>
+  <button class="btn ghost">Beleg</button><button class="btn">+ Buchung</button>
+</header>
+<div class="layout">
+  <div class="col">
+    <div class="pan" style="flex:1">
+      <h4>Watchlist <span class="mono" style="color:var(--acc);cursor:pointer">+ Wert</span></h4>
+      <div class="wlist" id="wl"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="pan">
+      <div class="sel-head"><h2 id="selName"></h2><span class="px" id="selPx"></span><span class="mono" id="selChg"></span>
+        <div class="tf" id="tabs"></div></div>
+      <div class="chartbox"><div class="gridlines"></div><svg class="chart" id="main"></svg></div>
+      <div class="stats mono" id="stats"></div>
+    </div>
+    <div class="pan" style="flex:1">
+      <h4>Buchungen <span class="tag dup">⚠ 1 MÖGLICHE DOPPELUNG</span></h4>
+      <div class="scroll"><table class="mono" id="tx"></table></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="pan">
+      <h4>Gesamtvermögen</h4>
+      <div class="tot" id="total"></div>
+      <div class="mono"><span class="down">−1.128 € −1,3 %</span> <span style="color:var(--mut)">1T</span> · <span class="up">+34,2 %</span> <span style="color:var(--mut)">1J</span></div>
+      <svg id="mini" style="width:100%;height:50px;margin-top:8px"></svg>
+    </div>
+    <div class="pan">
+      <h4>Verteilung</h4>
+      <div class="donutrow"><svg id="donut"></svg><div class="alloc mono" id="legend"></div></div>
+    </div>
+    <div class="pan">
+      <h4>P/L je Jahr</h4>
+      <div class="hb mono" id="bars"></div>
+    </div>
+    <div class="pan zk mono">
+      <h4>Zakat · live <span class="tag ok">NISAB ✓</span></h4>
+      <div><span>Nisab 85 g Au</span><span>10.489 €</span></div>
+      <div><span>Zakatfähig</span><span>83.770 €</span></div>
+      <div><span>Immobilie (selbst)</span><span style="color:var(--mut)">frei</span></div>
+      <div><span>Stichtag</span><span>18.02.2027</span></div>
+      <div class="big"><span>2,5 %</span><span>2.094,25 €</span></div>
+    </div>
+    <div class="pan" style="flex:1">
+      <h4>Meldungen</h4>
+      <div id="alerts"></div>
+    </div>
+  </div>
+</div>
+<p class="note">Entwurf C „Terminal“ · alle Zahlen sind Beispieldaten · Klick auf einen Wert links zeigt seinen Live-Chart</p>
+<script>
+const PAL=['#F7931A','#E7C46B','#7B8CFF','#56606E','#3D9BFF','#2FD0B0','#B8C2CC','#9AA7FF'];
+const UP='#2FD07A',DOWN='#F0525F',ACC='#3D9BFF';
+</script>
+<script>
+/* ---- gemeinsame Beispieldaten & Zeichenhilfen ---- */
+const eur=(v,d=0)=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function serie(n,start,end,seed,vol){const r=rnd(seed);const a=[0];for(let i=1;i<n;i++)a.push(a[i-1]+(r()-.5)*vol);const L=a[n-1];return a.map((v,i)=>start+(end-start)*i/(n-1)+(v-L*i/(n-1))*start)}
+const POS=[
+{n:'Bitcoin',s:'BTC',m:'0,42 BTC',w:38150,d:-1.9,y:48.2,ort:'Bitvavo · Bison'},
+{n:'Gold',s:'XAU',m:'120 g',w:14820,d:0.8,y:31.5,ort:'physisch'},
+{n:'Ethereum',s:'ETH',m:'3,1 ETH',w:9870,d:-2.4,y:12.1,ort:'Binance'},
+{n:'Tagesgeld',s:'EUR',m:'Konto',w:8000,d:0,y:0,ort:'Bank'},
+{n:'MicroStrategy',s:'MSTR',m:'15 Stk.',w:5460,d:4.2,y:-8.4,ort:'Aktiendepot'},
+{n:'Solana',s:'SOL',m:'25 SOL',w:4310,d:3.1,y:22.7,ort:'Binance'},
+{n:'Silber',s:'XAG',m:'2.000 g',w:2140,d:1.2,y:18.9,ort:'physisch'},
+{n:'Platin',s:'XPT',m:'31,1 g',w:1020,d:0.3,y:6.2,ort:'physisch'}];
+const TOTAL=POS.reduce((s,p)=>s+p.w,0);
+const TX=[
+['04.12.2026 14:32','Bison','Bitcoin','+0,015 BTC','1.362 €','neu'],
+['04.12.2026 14:33','Bison','Bitcoin','+0,015 BTC','1.362 €','dup'],
+['28.11.2026 09:10','Rechnung (Händler)','Gold','+31,1 g','3.840 €','ok'],
+['21.11.2026 18:05','Binance','Solana','+5 SOL','905 €','ok'],
+['15.11.2026 11:47','Bitvavo','Ethereum','−0,4 ETH','1.290 €','ok'],
+['02.11.2026 08:00','Aktiendepot','MicroStrategy','+5 Stk.','1.790 €','ok']];
+const YEARS=[[2022,-6400],[2023,9800],[2024,21300],[2025,7900],[2026,14650]];
+const ALERTS=[['warn','Mögliche Doppelung','2 Bitcoin-Käufe bei Bison am 04.12. mit gleicher Menge – 1 Minute Abstand'],
+['down','Ethereum −6,2 % in 24 h','Dein Bestand: −640 €'],
+['acc','Haltefrist endet','0,1 BTC (Kauf 12.12.2025) ist ab 13.12. steuerfrei'],
+['acc','Zakat-Stichtag in 75 Tagen','Geschätzt 2.094 € bei heutigen Kursen']];
+const RANGES={'1T':[96,84898,.0025,3],'1W':[168,81200,.004,5],'1M':[30,78000,.012,7],'1J':[365,62400,.012,11],'3J':[156,31000,.03,13],'Max':[200,18000,.035,17]};
+function line(svg,data,color,{w=800,h=260,area=true,sw=2}={}){const mn=Math.min(...data),mx=Math.max(...data),p=6;const x=i=>i*w/(data.length-1),y=v=>p+(h-2*p)*(1-(v-mn)/((mx-mn)||1));const d=data.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');const id='g'+Math.random().toString(36).slice(2);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','none');svg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${area?`<path d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/>`:''}<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`}
+function donut(svg,parts,{r=78,sw=20,gap=.018}={}){const tot=parts.reduce((s,p)=>s+p.v,0);let a=-Math.PI/2;svg.setAttribute('viewBox','0 0 200 200');svg.innerHTML=parts.map(p=>{const f=p.v/tot*Math.PI*2,a0=a+gap/2,a1=a+f-gap/2;a+=f;const P=t=>(100+r*Math.cos(t)).toFixed(2)+' '+(100+r*Math.sin(t)).toFixed(2);return`<path d="M${P(a0)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${P(a1)}" stroke="${p.c}" stroke-width="${sw}" fill="none"/>`}).join('')}
+function tabs(el,cb,start='1J'){el.innerHTML=Object.keys(RANGES).map(k=>`<button data-k="${k}" class="${k==start?'on':''}">${k}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));cb(b.dataset.k)};cb(start)}
+function rangeData(k){const[n,s,v,seed]=RANGES[k];return serie(n,s,TOTAL,seed,v)}
+</script>
+<script>
+const PX={BTC:[90830,'€'],XAU:[123.40,'€/g'],ETH:[3184,'€'],EUR:[1,'€'],MSTR:[364,'€'],SOL:[172.40,'€'],XAG:[1.07,'€/g'],XPT:[32.80,'€/g']};
+const fx=(v,u)=>v.toLocaleString('de-DE',{minimumFractionDigits:v<1000?2:0,maximumFractionDigits:v<1000?2:0})+' '+u;
+const tapeItems=[...POS.filter(p=>p.s!='EUR'),{n:'Palladium',s:'XPD',d:-0.6}].map(p=>{const q=PX[p.s]||[29.10,'€/g'];return`<span>${p.s}<b>${fx(q[0],q[1])}</b><span class="${p.d>=0?'up':'down'}">${pct(p.d)}</span></span>`}).join('');
+document.getElementById('tape').innerHTML=tapeItems+tapeItems;
+let sel=0,rng='1J';
+const assets=POS.filter(p=>p.s!='EUR');
+document.getElementById('wl').innerHTML=assets.map((p,i)=>`<div class="wl ${i==0?'on':''}" data-i="${i}"><span><b style="font-weight:600">${p.s}</b> <small>${p.n}</small></span><span class="num">${fx(...PX[p.s])}</span><small>${p.m} · ${eur(p.w)}</small><span class="num ${p.d>=0?'up':'down'}">${pct(p.d)}</span></div>`).join('');
+document.getElementById('wl').onclick=e=>{const r=e.target.closest('.wl');if(!r)return;document.querySelectorAll('.wl').forEach(x=>x.classList.toggle('on',x==r));sel=+r.dataset.i;draw()};
+function draw(){const p=assets[sel],[px,u]=PX[p.s];const[n,,v,seed]=RANGES[rng];const ch={'1T':p.d,'1W':p.d*2.1,'1M':p.y/6,'1J':p.y,'3J':p.y*2.4,'Max':p.y*3}[rng];const d=serie(n,px/(1+ch/100),px,seed+sel*3,v*1.6);
+document.getElementById('selName').textContent=p.n;document.getElementById('selPx').textContent=fx(px,u);
+const c=document.getElementById('selChg');c.textContent=pct(ch)+' · '+rng;c.className='mono '+(ch>=0?'up':'down');
+line(document.getElementById('main'),d,ch>=0?UP:DOWN,{h:300,sw:1.8});
+const hi=Math.max(...d),lo=Math.min(...d);
+document.getElementById('stats').innerHTML=[['Bestand',p.m],['Wert',eur(p.w)],['Ø Kaufpreis',fx(px/(1+p.y/100*.8),u)],['Hoch '+rng,fx(hi,u)],['Tief '+rng,fx(lo,u)],['Steuerfrei ab','13.12.2026']].map(([a,b])=>`<div><small>${a}</small>${b}</div>`).join('')}
+tabs(document.getElementById('tabs'),k=>{rng=k;draw()});
+document.getElementById('total').textContent=eur(TOTAL);
+line(document.getElementById('mini'),rangeData('1J'),ACC,{w:300,h:50,sw:1.5});
+donut(document.getElementById('donut'),POS.map((p,i)=>({v:p.w,c:PAL[i]})),{r:80,sw:26,gap:.02});
+document.getElementById('legend').innerHTML=POS.map((p,i)=>`<div><i style="background:${PAL[i]}"></i>${p.s}<span>${(p.w/TOTAL*100).toFixed(1).replace('.',',')}%</span></div>`).join('');
+const mx=Math.max(...YEARS.map(y=>Math.abs(y[1])));
+document.getElementById('bars').innerHTML=YEARS.map(([j,v])=>`<div><span>${j}</span><div class="t"><i style="${v>=0?`left:30%;width:${v/mx*70}%;background:var(--up)`:`right:70%;width:${-v/mx*30}%;background:var(--down)`}"></i></div><span class="r ${v>=0?'up':'down'}">${v>0?'+':'−'}${Math.abs(v).toLocaleString('de-DE')}</span></div>`).join('');
+const st={ok:'<span class="tag ok">OK</span>',neu:'<span class="tag neu">NEU</span>',dup:'<span class="tag dup">DOPPELT?</span>'};
+document.getElementById('tx').innerHTML='<tr><th>Zeit</th><th>Ort</th><th>Wert</th><th class="r">Menge</th><th class="r">Betrag</th><th>Status</th></tr>'+TX.map(t=>`<tr class="${t[5]=='dup'?'dup':''}"><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td class="r">${t[3]}</td><td class="r">${t[4]}</td><td>${st[t[5]]}</td></tr>`).join('');
+const ac={warn:'var(--warn)',down:'var(--down)',acc:'var(--acc)'};
+document.getElementById('alerts').innerHTML=ALERTS.map(([k,t,s])=>`<div class="al" style="--c:${ac[k]}">${t}<small>${s}</small></div>`).join('');
+</script>
+</body>
+</html>

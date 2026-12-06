@@ -1,0 +1,45 @@
+<!doctype html>
+<html data-version="1.1.0" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0C">
+<title>Depot-Cockpit</title>
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside id="seite">
+    <a class="logo" href="#/"><i></i>Depot-Cockpit</a>
+    <nav id="nav">
+      <div class="gruppe">Vermögen</div>
+      <a href="#/" data-s="uebersicht"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Übersicht</a>
+      <a href="#/kurse" data-s="kurse"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg>Kurse</a>
+      <a href="#/buchungen" data-s="buchungen"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Buchungen<b class="zahl" id="z-dup"></b></a>
+      <a href="#/verteilung" data-s="verteilung"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Verteilung</a>
+      <a href="#/vermoegen" data-s="vermoegen"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>Konten &amp; Immobilien</a>
+      <a href="#/zakat" data-s="zakat"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>Zakat</a>
+      <a href="#/import" data-s="import"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5M4 21h16"/></svg>Import</a>
+      <a href="#/meldungen" data-s="meldungen"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg>Meldungen<b class="zahl" id="z-meld"></b></a>
+      <div class="haushalt-box">
+        <div class="gruppe">Haushalt <span>Lohnwerk</span></div>
+        <a href="#/haushalt" data-s="haushalt"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Monatsausgaben</a>
+      </div>
+      <a href="#/einstellungen" data-s="einstellungen" class="unten"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Einstellungen</a>
+    </nav>
+    <div class="side-foot" id="sideGold"><small>Gold live</small><b>–</b><small>&nbsp;</small></div>
+  </aside>
+  <div class="mobilkopf"><button id="menuKnopf" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#/"><i></i>Depot-Cockpit</a></div>
+  <main id="inhalt"></main>
+</div>
+<div id="toasts"></div>
+<script type="importmap">{"imports":{"node:sqlite":"./lokal/shims/sqlite.js","node:fs":"./lokal/shims/fs.js","node:path":"./lokal/shims/path.js","node:url":"./lokal/shims/url.js","node:crypto":"./lokal/shims/crypto.js"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script type="module" src="lokal/start.js"></script>
+</body>
+</html>
